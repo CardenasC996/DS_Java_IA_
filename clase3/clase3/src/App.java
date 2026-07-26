@@ -1,33 +1,31 @@
 import java.util.Scanner;
 
-public class App {
-    public static void main(String[] args) throws Exception {
+public class Cajero {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        Pedido pedido = new Pedido();
+        int opcion;
 
-        System.out.print("Nombre del cliente: ");
-        String nombre = sc.nextLine();
+        do {
+            System.out.println("\n--- CAJERO ---");
+            System.out.println("1. Nuevo pedido");
+            System.out.println("2. Cerrar caja");
+            System.out.print("Elige una opcion: ");
+            opcion = sc.nextInt();
 
-        System.out.print(" ¿Cuantas personas en la mesa?:");
-        int personas = sc.nextInt();
-
-        System.out.println("Mesa de " + nombre + ", "+ personas + " personas.");
-
-        //! 
-        double subtotal = 10000;
-        boolean tienecupon = true;
-
-        boolean aplicaDescuento = subtotal > 100000 && tienecupon;
-        System.out.println("Aplica descuento: " + aplicaDescuento);
-
-        int unidades = 5;
-        double comoDecimal = unidades;
-        System.out.println("Implcita: " + comoDecimal);
-
-        double precio = 19990.75;
-        int precioRecortado = (int) precio;
-        System.out.println("Casting: " + precioRecortado);
-
-
-
+            switch (opcion) {
+                case 1:
+                    System.out.print("Subtotal: ");
+                    double subtotal = sc.nextDouble();
+                    double total = pedido.calcularTotal(subtotal, 0.10);
+                    System.out.println("Total con propina: " + total);
+                    break;
+                case 2:
+                    System.out.println("Caja cerrada");
+                    break;
+                default:
+                    System.out.println("Opcion invalida");
+            }
+        } while (opcion != 2);
     }
 }
